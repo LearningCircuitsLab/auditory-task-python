@@ -188,7 +188,8 @@ The builders:
 - `add_cot_stimulus(informative)`: proportion of dominant tones from the
   difficulty (`*_frequency_proportion`). If informative, the dominant frequency
   follows the contingency; if not, it is random. Loudness is clipped to the
-  calibrated range (see the comment in the code). With probability
+  calibrated range (see the comment in the code) and rounded to 0.1 dB, so
+  the saved tones are the ones played (and the saved trials stay small). With probability
   `unilateral_sound_probability` the tones are played from one speaker only
   (`choose_auditory_output_side()`).
 - `add_local_wn_stimulus()`: loudness from the difficulty's
@@ -220,7 +221,7 @@ each speaker.
 | `stimulus_modality` | Modality of this trial (in multisensory, the block's). |
 | `difficulty` | `easy`, `medium` or `hard`. |
 | `visual_stimulus` | **(left, right)** brightness of the side ports, or empty. See the TODO at the top of `twoAFC.py`: older data saved (correct, incorrect). |
-| `auditory_stimulus` | Tone matrices (cloud of tones) or loudness and duration (white noise), or empty. |
+| `auditory_stimulus` | Tone matrices (cloud of tones, loudness of each tone in dB with one decimal; data saved before 2026-12-02 has the full decimals) or loudness and duration (white noise), or empty. |
 | `auditory_output_side` | Speaker(s) that played the sound: `both`, `left` or `right`. |
 | `auditory_real_statistics` | Statistics of the cloud of tones actually played. |
 | `stimulus_modality_block_number` | Block number in multisensory sessions. |

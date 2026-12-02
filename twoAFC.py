@@ -647,6 +647,12 @@ class TwoAFC(TaskBase):
             self.settings.bottom_amplitude_mean,
             self.settings.top_amplitude_mean,
             )
+        # Round the loudness of every tone to 0.1 dB, before it is played and
+        # saved, so that the saved auditory_stimulus is what was played. 0.1 dB
+        # is much finer than amplitude_std and than the speaker calibration, and
+        # the long decimals were most of the size of the saved trials.
+        high_mat = high_mat.round(1)
+        low_mat = low_mat.round(1)
         # store the trial stimuli
         self.trial_auditory_stimulus = {
             "high_tones": high_mat.to_dict(),
