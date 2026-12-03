@@ -19,8 +19,9 @@ Other files you will meet:
 | `habituation.py` | The first task every mouse runs: any side poke is rewarded. |
 | `softcode_functions.py` | Functions the Bpod calls during a trial (stop, load and play sounds, punishment noise). |
 | `sound_functions.py` | Sound generation (cloud of tones, white noise) and `speaker_dict`, which says which speakers each rig has. |
-| `online_plot.py`, `session_plot.py`, `subject_plot.py` | Plots shown in the village GUI. |
-| `auto2AFC.py`, `virtual_mouse.py`, `trial_plotter.py`, `test.py`, `playground.py` | Helpers for testing without a real mouse. |
+| `online_plot.py` | The plot shown while the mouse does the task, updated after each trial (see section 7). |
+| `session_plot.py`, `subject_plot.py` | Plots of a session and of a mouse in the village GUI. |
+| `auto2AFC.py`, `virtual_mouse.py`, `test.py`, `playground.py` | Helpers for testing without a real mouse. |
 
 ---
 
@@ -246,6 +247,31 @@ The mouse's actual choice is not saved as a column: the analysis code
 - **Multisensory blocks**: block sizes are drawn around
   `stimulus_modality_block_size` (± 30 %); modalities alternate in the order of
   the training sequence, starting with a random one.
+
+### The online plot
+
+While the mouse does the task, the village shows `online_plot.py`: after each
+trial, it passes the trials of the session so far (`session_df`) to
+`OnlineSessionFigure` of `lecilab_behavior_analysis` (`plots/online.py`). It
+shows:
+
+- the last 100 trials, one per column: the correct side, coloured by modality
+  and darker for easier trials, with a dot on the side the mouse chose; below,
+  the outcome (correct, error, timeout, early withdrawal, read from `correct`
+  and `STATE_stimulus_state_START` as in section 6). Above, the % correct and
+  the % of early withdrawals in the last 20 trials;
+- a summary (stage, trials, time, water, % correct, errors, timeouts, early
+  withdrawals, current holding time);
+- the probability of choosing left by correct side and difficulty, a line per
+  modality;
+- the % correct on each side;
+- win-stay / lose-switch of the session.
+
+Timeouts count as errors, as in the reports. In habituation the strip shows
+the side the mouse went to. The plot is made to be cheap on the Raspberry Pi:
+the figure is made once, each update only changes the data of its lines and
+bars, and each trial is read once. It needs a `lecilab_behavior_analysis` with
+`plots/online.py`; with an older one, it says so instead of failing.
 
 ---
 
