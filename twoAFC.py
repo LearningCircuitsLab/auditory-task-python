@@ -787,6 +787,9 @@ class TwoAFC(TaskBase):
             "amplitude_std": self.settings.amplitude_std,
             "subduration": self.settings.tone_duration,
             "suboverlap": self.settings.tone_overlap,
+            # all the frequencies play at the start of the sound, so it says nothing about the side.
+            # Until 2026-12 this was not passed, and the setting had no effect.
+            "ambiguous_beginning_time": self.settings.ambiguous_beginning_time,
         }
         self.sound_properties_for_sound_making = {
             "sample_rate": self.settings.sample_rate,

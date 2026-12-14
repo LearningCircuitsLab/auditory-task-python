@@ -190,7 +190,11 @@ The builders:
   difficulty (`*_frequency_proportion`). If informative, the dominant frequency
   follows the contingency; if not, it is random. Loudness is clipped to the
   calibrated range (see the comment in the code) and rounded to 0.1 dB, so
-  the saved tones are the ones played (and the saved trials stay small). With probability
+  the saved tones are the ones played (and the saved trials stay small). The sound
+  starts with `ambiguous_beginning_time` (0.05 s) of all the frequencies at once,
+  which says nothing about the side: with 30 ms tones that start every 20 ms, the
+  first 2 tone positions. They are saved like the other tones. Before December 2026
+  this setting was not passed to the sound and had no effect. With probability
   `unilateral_sound_probability` the tones are played from one speaker only
   (`choose_auditory_output_side()`).
 - `add_local_wn_stimulus()`: loudness from the difficulty's
